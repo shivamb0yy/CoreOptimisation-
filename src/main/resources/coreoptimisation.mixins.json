@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.coreoptimisation.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["LevelExtractorMixin", "BlockEntityRenderDispatcherMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
