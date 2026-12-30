@@ -1,5 +1,7 @@
 name: Build
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -10,3 +12,9 @@ jobs:
       - run: chmod +x gradlew && ./gradlew build
       - uses: actions/upload-artifact@v4
         with: { name: CoreOptimisation, path: build/libs/*.jar }
+      - name: Publish jar as release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v1.0.0 >/dev/null 2>&1 || gh release create v1.0.0 --title "CoreOptimisation 1.0.0" --notes "Fabric, Minecraft 26.2"
+          gh release upload v1.0.0 build/libs/CoreOptimisation-1.0.0.jar --clobber
